@@ -21,27 +21,18 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
 body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
-
-.top-nav {
-  background: var(--card); border-bottom: 2px solid var(--border); padding: 10px 16px;
-  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-  padding-top: calc(10px + env(safe-area-inset-top, 0px));
-}
+.top-nav { background: var(--card); border-bottom: 2px solid var(--border); padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.06); padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
 .app-title { font-size: 17px; font-weight: 800; color: var(--primary); flex: 1; }
 .mode-tabs { display: flex; background: var(--bg); border-radius: 30px; padding: 3px; gap: 2px; }
 .mode-tab { padding: 6px 14px; border-radius: 24px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; background: transparent; color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .mode-tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(255,112,67,0.35); }
-
 .scroll-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(16px + var(--safe-bottom)); }
 .view { display: none; padding: 16px; max-width: 680px; margin: 0 auto; }
 .view.active { display: block; }
-
 .child-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
 .child-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 14px; font-size: 13px; font-weight: 800; cursor: pointer; border: 2.5px solid var(--border); background: var(--card); color: var(--text-muted); transition: all 0.2s; font-family: inherit; box-shadow: var(--shadow); }
 .child-tab .av { font-size: 22px; }
 .child-tab.active-child { color: white; border-color: transparent; }
-
 .add-card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); border: 2px solid var(--border); }
 .add-card-title { font-size: 14px; font-weight: 800; margin-bottom: 12px; }
 .field { margin-bottom: 10px; }
@@ -50,15 +41,11 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 .field input:focus, .field select:focus { border-color: var(--primary); }
 .field-row { display: flex; gap: 8px; }
 .field-row .field { flex: 1; }
-
-/* 期間設定 */
 .period-wrap { display: none; }
 .period-wrap.show { display: block; }
 .period-row { display: flex; align-items: center; gap: 6px; }
 .period-row input { flex: 1; }
 .period-sep { font-size: 12px; font-weight: 800; color: var(--text-muted); white-space: nowrap; }
-
-/* 繰り返し設定 */
 .repeat-options { display: none; margin-top: 8px; }
 .repeat-options.show { display: block; }
 .repeat-sub { display: none; }
@@ -67,10 +54,8 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 .dow-btn.on { background: var(--primary); border-color: var(--primary); color: white; }
 .dow-btn.sun { color: #e53935; } .dow-btn.sun.on { background: #e53935; border-color: #e53935; color: white; }
 .dow-btn.sat { color: #1565c0; } .dow-btn.sat.on { background: #1565c0; border-color: #1565c0; color: white; }
-
 .btn-add { width: 100%; padding: 13px; border-radius: 14px; border: none; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.2s; color: white; background: var(--primary); box-shadow: 0 4px 14px rgba(255,112,67,0.35); margin-top: 4px; }
 .btn-add:active { transform: scale(0.98); }
-
 .section-head { font-size: 12px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 8px; margin-top: 4px; }
 .task-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
 .task-item { background: var(--card); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); border: 2px solid var(--border); transition: all 0.2s; cursor: pointer; }
@@ -89,12 +74,9 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 .badge.period { background: #fff3e0; color: #e65100; }
 .task-del { background: none; border: none; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 6px; border-radius: 8px; opacity: 0.5; transition: opacity 0.2s; font-family: inherit; flex-shrink: 0; }
 .task-del:active { opacity: 1; color: #e91e63; }
-
 .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
 .empty-state .em { font-size: 44px; margin-bottom: 8px; }
 .empty-state p { font-size: 13px; font-weight: 700; }
-
-/* 親画面 */
 .stats-row { display: flex; gap: 8px; margin-bottom: 16px; }
 .stat-card { flex: 1; background: var(--card); border-radius: 14px; padding: 12px 8px; border: 2px solid var(--border); box-shadow: var(--shadow); text-align: center; }
 .stat-num { font-size: 24px; font-weight: 900; }
@@ -127,7 +109,6 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 .ptask-name { flex: 1; }
 .ptask-subj { font-size: 10px; color: var(--text-muted); }
 .ptask-status { font-size: 15px; }
-
 .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: flex-end; justify-content: center; }
 .modal-bg.show { display: flex; }
 .modal { background: var(--card); border-radius: 24px 24px 0 0; padding: 20px 20px calc(20px + var(--safe-bottom)); width: 100%; max-width: 680px; max-height: 80vh; overflow-y: auto; }
@@ -138,7 +119,6 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 </style>
 </head>
 <body>
-
 <nav class="top-nav">
   <div class="app-title">📚 おべんきょうノート</div>
   <div class="mode-tabs">
@@ -146,21 +126,15 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
     <button class="mode-tab" onclick="switchMode('parent')">おや</button>
   </div>
 </nav>
-
 <div class="scroll-area">
-
-  <!-- 子ども画面 -->
   <div class="view active" id="view-child">
     <div class="child-tabs" id="childTabs"></div>
-
     <div class="add-card">
       <div class="add-card-title">＋ タスクをついかする</div>
-
       <div class="field">
         <label>タスク名</label>
         <input type="text" id="fName" placeholder="例：数学ワーク p.20〜22" />
       </div>
-
       <div class="field-row">
         <div class="field">
           <label>教科</label>
@@ -183,14 +157,10 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
           </select>
         </div>
       </div>
-
-      <!-- 1回だけ：日付 -->
       <div class="field" id="singleDateWrap">
         <label>日付</label>
         <input type="date" id="fDate" />
       </div>
-
-      <!-- 期間指定 -->
       <div class="period-wrap" id="periodWrap">
         <div class="field">
           <label>期間</label>
@@ -201,8 +171,6 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
           </div>
         </div>
       </div>
-
-      <!-- 繰り返し -->
       <div class="repeat-options" id="repeatOpts">
         <div class="field" id="repeatStartWrap">
           <label>開始日</label>
@@ -234,15 +202,12 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
           </div>
         </div>
       </div>
-
       <button class="btn-add" onclick="addTask()">タスクをついかする！</button>
     </div>
-
     <div class="section-head" id="childSectionHead"></div>
     <div class="task-list" id="taskList"></div>
   </div>
 
-  <!-- 親画面 -->
   <div class="view" id="view-parent">
     <div class="stats-row" id="statsRow"></div>
     <div class="legend" id="legend"></div>
@@ -257,7 +222,6 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
     <div class="section-head">📋 タスク一覧（今日以降・全員）</div>
     <div id="parentList"></div>
   </div>
-
 </div>
 
 <div class="modal-bg" id="dayModal">
@@ -269,7 +233,7 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 </div>
 
 <script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwW0deQ4vbxJmJ4cTbtegmm-bIOfnWKryr9po6zYtFHTaho1xNE00N_SuR-oIF4DIE6/exec'; // GASのURLを貼る
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwg3wmeoY3nqwJgxvqcpYyXRMxh9JX3QMTOOokLwK5TplYj3a2jld5vaPrI57glM82F/exec'; // GASのURLを貼る
 
 const CHILDREN = [
   { id: 0, name: 'りん',     emoji: '🌸', color: '#ff7043', light: '#fff3ef' },
@@ -290,17 +254,24 @@ function isToday(d) { return d === today(); }
 function isPast(d)  { return d < today(); }
 function getDow(d)  { return new Date(d+'T12:00:00').getDay(); }
 
+// 繰り返しタスクの「今日の完了状態」を取得
+function isDoneOn(task, dateStr) {
+  const type = task.type || 'single';
+  if (type === 'single' || type === 'period') return task.done === true;
+  // 繰り返し系はdoneHistoryで管理
+  return Array.isArray(task.doneHistory) && task.doneHistory.includes(dateStr);
+}
+
 // タスクが指定日に発生するか
 function occursOn(task, dateStr) {
-  // 期間チェック（periodStart/periodEnd があれば範囲外は除外）
   if (task.periodStart && dateStr < task.periodStart) return false;
   if (task.periodEnd   && dateStr > task.periodEnd)   return false;
-
   const type = task.type || 'single';
   if (type === 'single')  return task.date === dateStr;
-  if (type === 'period')  return true; // 期間内であれば表示
+  if (type === 'period')  return true;
   if (type === 'repeat' || type === 'period_repeat') {
-    if (task.startDate && dateStr < task.startDate) return false;
+    const startDate = task.startDate || task.periodStart;
+    if (startDate && dateStr < startDate) return false;
     const dow = getDow(dateStr);
     const rep = task.repeat || 'daily';
     if (rep === 'daily')   return true;
@@ -334,7 +305,6 @@ window.onload = () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 };
 
-// ===== MODE =====
 function switchMode(mode) {
   document.querySelectorAll('.mode-tab').forEach((t,i) => t.classList.toggle('active', (mode==='child'&&i===0)||(mode==='parent'&&i===1)));
   document.getElementById('view-child').classList.toggle('active', mode==='child');
@@ -342,7 +312,6 @@ function switchMode(mode) {
   if (mode==='parent') renderParentView();
 }
 
-// ===== CHILD TABS =====
 function buildChildTabs() {
   document.getElementById('childTabs').innerHTML = CHILDREN.map(c => `
     <button class="child-tab ${c.id===currentChild?'active-child':''}" onclick="selectChild(${c.id})"
@@ -358,13 +327,11 @@ function selectChild(id) {
   buildChildTabs(); renderChildView();
 }
 
-// ===== FORM UI =====
 function onTypeChange() {
   const v = document.getElementById('fType').value;
   document.getElementById('singleDateWrap').style.display = v==='single' ? '' : 'none';
-  document.getElementById('periodWrap').classList.toggle('show', v==='period' || v==='period_repeat');
-  document.getElementById('repeatOpts').classList.toggle('show', v==='repeat' || v==='period_repeat');
-  // period_repeatの場合は繰り返しの開始日欄を非表示（期間のstartを使う）
+  document.getElementById('periodWrap').classList.toggle('show', v==='period'||v==='period_repeat');
+  document.getElementById('repeatOpts').classList.toggle('show', v==='repeat'||v==='period_repeat');
   document.getElementById('repeatStartWrap').style.display = v==='period_repeat' ? 'none' : '';
 }
 function onRepeatChange() {
@@ -374,14 +341,12 @@ function onRepeatChange() {
 }
 function toggleDow(btn) { btn.classList.toggle('on'); }
 
-// ===== ADD TASK =====
 function addTask() {
   const name = document.getElementById('fName').value.trim();
   if (!name) { alert('タスク名を入力してね！'); return; }
   const subject = document.getElementById('fSubject').value;
   const type    = document.getElementById('fType').value;
-
-  let task = { id: nextId++, childId: currentChild, name, subject, type, done: false };
+  let task = { id: nextId++, childId: currentChild, name, subject, type, done: false, doneHistory: [] };
 
   if (type === 'single') {
     const date = document.getElementById('fDate').value;
@@ -393,13 +358,10 @@ function addTask() {
     const pe = document.getElementById('fPeriodEnd').value;
     if (!ps || !pe) { alert('期間の開始日と終了日を選んでね！'); return; }
     if (pe < ps)    { alert('終了日は開始日より後にしてね！'); return; }
-    task.periodStart = ps;
-    task.periodEnd   = pe;
+    task.periodStart = ps; task.periodEnd = pe;
   }
   if (type === 'repeat' || type === 'period_repeat') {
-    task.startDate = type==='period_repeat'
-      ? document.getElementById('fPeriodStart').value
-      : document.getElementById('fRepeatStart').value;
+    task.startDate = type==='period_repeat' ? document.getElementById('fPeriodStart').value : document.getElementById('fRepeatStart').value;
     task.repeat = document.getElementById('fRepeat').value;
     if (task.repeat === 'weekly') {
       const days = [...document.querySelectorAll('.dow-btn.on')].map(b=>parseInt(b.dataset.d));
@@ -419,14 +381,30 @@ function addTask() {
   onTypeChange();
   document.querySelectorAll('.dow-btn').forEach(b=>b.classList.remove('on'));
   document.getElementById('fDate').value = today();
-  renderChildView();
-  syncToGAS();
+  renderChildView(); syncToGAS();
 }
 
 function toggleTask(id) {
   const t = tasks.find(x=>x.id===id);
-  if (t) { t.done=!t.done; renderChildView(); syncToGAS(); }
+  if (!t) return;
+  const type = t.type || 'single';
+  const todayStr = today();
+
+  if (type === 'single' || type === 'period') {
+    // 1回系はdoneフラグをトグル
+    t.done = !t.done;
+  } else {
+    // 繰り返し系は今日の日付をdoneHistoryでトグル
+    if (!Array.isArray(t.doneHistory)) t.doneHistory = [];
+    if (t.doneHistory.includes(todayStr)) {
+      t.doneHistory = t.doneHistory.filter(d => d !== todayStr);
+    } else {
+      t.doneHistory.push(todayStr);
+    }
+  }
+  renderChildView(); syncToGAS();
 }
+
 function delTask(e, id) {
   e.stopPropagation();
   if (confirm('このタスクをけしますか？')) { tasks=tasks.filter(x=>x.id!==id); renderChildView(); syncToGAS(); }
@@ -450,24 +428,23 @@ function renderChildView() {
   if (periodTasks.length>0)  html += '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin:12px 0 6px;">📁 期間タスク</div>' + periodTasks.map(t=>taskHTML(t,null)).join('');
   if (repeatOnly.length>0)   html += '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin:12px 0 6px;">🔁 繰り返し設定</div>' + repeatOnly.map(t=>taskHTML(t,null)).join('');
 
-  const list = document.getElementById('taskList');
-  list.innerHTML = html || `<div class="empty-state"><div class="em">🎉</div><p>タスクなし！すごい！</p></div>`;
+  document.getElementById('taskList').innerHTML = html || `<div class="empty-state"><div class="em">🎉</div><p>タスクなし！すごい！</p></div>`;
 }
 
 function taskHTML(t, dateCtx) {
   const type = t.type || 'single';
+  const todayStr = today();
+  const doneToday = isDoneOn(t, dateCtx || todayStr);
   let badges = `<span style="color:var(--text-muted)">${t.subject}</span>`;
   if (type==='single') {
     const bc = isToday(t.date)?'today': isPast(t.date)&&!t.done?'past':'';
     badges += `<span class="badge ${bc}">${fmtDate(t.date)}</span>`;
   }
-  if (type==='period'||type==='period_repeat') {
-    badges += `<span class="badge period">〜${fmtDate(t.periodEnd)}</span>`;
-  }
+  if (type==='period'||type==='period_repeat') badges += `<span class="badge period">〜${fmtDate(t.periodEnd)}</span>`;
   if (repeatLabel(t)) badges += `<span class="badge repeat">${repeatLabel(t)}</span>`;
-  const isPeriodActive = (type==='period'||type==='period_repeat') && occursOn(t, today());
-  return `<div class="task-item ${t.done?'done':''} ${isPeriodActive?'period-active':''}" onclick="toggleTask(${t.id})">
-    <div class="task-check">${t.done?'✓':''}</div>
+  const isPeriodActive = (type==='period'||type==='period_repeat') && occursOn(t,todayStr);
+  return `<div class="task-item ${doneToday?'done':''} ${isPeriodActive?'period-active':''}" onclick="toggleTask(${t.id})">
+    <div class="task-check">${doneToday?'✓':''}</div>
     <div class="task-info">
       <div class="task-name">${t.name}</div>
       <div class="task-meta">${badges}</div>
@@ -482,7 +459,7 @@ function renderParentView() { renderStats(); renderLegend(); renderCalendar(); r
 function renderStats() {
   const todayStr = today();
   const todayAll  = tasks.filter(t=>occursOn(t,todayStr));
-  const todayDone = todayAll.filter(t=>t.done).length;
+  const todayDone = todayAll.filter(t=>isDoneOn(t,todayStr)).length;
   document.getElementById('statsRow').innerHTML = `
     <div class="stat-card"><div class="stat-num" style="color:var(--green)">${todayDone}</div><div class="stat-label">今日完了</div></div>
     <div class="stat-card"><div class="stat-num" style="color:var(--primary)">${todayAll.length-todayDone}</div><div class="stat-label">今日残り</div></div>
@@ -506,7 +483,7 @@ function renderCalendar() {
     const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const dow = new Date(calYear,calMonth,d).getDay();
     const dayTasks = tasks.filter(t=>occursOn(t,ds));
-    const dots = dayTasks.map(t=>{const c=CHILDREN[t.childId];return `<div class="task-dot ${t.done?'done':''}" style="background:${c.color}"></div>`;}).join('');
+    const dots = dayTasks.map(t=>{const c=CHILDREN[t.childId]; const done=isDoneOn(t,ds); return `<div class="task-dot ${done?'done':''}" style="background:${c.color}"></div>`;}).join('');
     const dc = dow===0?'sun':dow===6?'sat':'';
     html+=`<div class="cal-day ${ds===todayStr?'today':''} ${dc}" onclick="openDayModal('${ds}')"><div class="day-num">${d}</div><div class="dot-row">${dots}</div></div>`;
   }
@@ -524,7 +501,7 @@ function openDayModal(dateStr) {
   document.getElementById('modalTitle').textContent = `📅 ${fmtDate(dateStr)} のタスク`;
   document.getElementById('modalTasks').innerHTML = dayTasks.length===0
     ? '<p style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;font-weight:700;">タスクなし</p>'
-    : dayTasks.map(t=>{const c=CHILDREN[t.childId];return `<div class="modal-task ${t.done?'done':''}"><span class="cbadge" style="background:${c.color}">${c.emoji} ${c.name}</span><span style="flex:1">${t.name}</span><span style="font-size:11px;color:var(--text-muted)">${t.subject}</span><span>${t.done?'✅':'⬜'}</span></div>`;}).join('');
+    : dayTasks.map(t=>{const c=CHILDREN[t.childId]; const done=isDoneOn(t,dateStr); return `<div class="modal-task ${done?'done':''}"><span class="cbadge" style="background:${c.color}">${c.emoji} ${c.name}</span><span style="flex:1">${t.name}</span><span style="font-size:11px;color:var(--text-muted)">${t.subject}</span><span>${done?'✅':'⬜'}</span></div>`;}).join('');
   document.getElementById('dayModal').classList.add('show');
 }
 function closeModal() { document.getElementById('dayModal').classList.remove('show'); }
@@ -534,8 +511,8 @@ function renderParentList() {
   const html = dates.map(ds=>{
     const dayTasks = tasks.filter(t=>occursOn(t,ds));
     if(dayTasks.length===0) return '';
-    const done = dayTasks.filter(t=>t.done).length;
-    const items = dayTasks.map(t=>{const c=CHILDREN[t.childId];return `<div class="ptask ${t.done?'done':''}"><span class="cbadge" style="background:${c.color}">${c.emoji} ${c.name}</span><span class="ptask-name">${t.name}</span><span class="ptask-subj">${t.subject}</span><span class="ptask-status">${t.done?'✅':'⬜'}</span></div>`;}).join('');
+    const done = dayTasks.filter(t=>isDoneOn(t,ds)).length;
+    const items = dayTasks.map(t=>{const c=CHILDREN[t.childId]; const isDone=isDoneOn(t,ds); return `<div class="ptask ${isDone?'done':''}"><span class="cbadge" style="background:${c.color}">${c.emoji} ${c.name}</span><span class="ptask-name">${t.name}</span><span class="ptask-subj">${t.subject}</span><span class="ptask-status">${isDone?'✅':'⬜'}</span></div>`;}).join('');
     return `<div class="pday-section"><div class="pday-title">${fmtDate(ds)}　${done}/${dayTasks.length}完了</div>${items}</div>`;
   }).join('');
   document.getElementById('parentList').innerHTML = html || `<div class="empty-state"><div class="em">✨</div><p>今後2週間のタスクなし</p></div>`;
