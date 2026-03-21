@@ -522,19 +522,45 @@ function renderParentList() {
 async function syncToGAS() {
   if (!GAS_URL) return;
   try {
-    await fetch(GAS_URL, { method:'POST', body:JSON.stringify({action:'save',tasks}), headers:{'Content-Type':'application/json'} });
-  } catch(e) { console.log('sync error',e); }
+    const url = GAS_URL + '?action=save&data=' + encodeURIComponent(JSON.stringify(tasks));
+    // no-corsで送信（CORSを回避。レスポンスは読めないが保存はされる）
+    fetch(url, { method: 'GET', mode: 'no-cors' });
+  } catch(e) { console.log('sync error', e); }
 }
 async function loadFromGAS() {
   if (!GAS_URL) { renderChildView(); return; }
   try {
-    const res = await fetch(GAS_URL+'?action=load');
-    const data = await res.json();
-    if (data.tasks && data.tasks.length>0) {
+    // script タグで読み込むことでCORSを回避
+    const data = await new Promise((resolve, reject) => {
+      const callbackName = 'gasCallback_' + Date.now();
+      const url = GAS_URL + '?action=load&callback=' + callbackName;
+      window[callbackName] = (d) => {
+        delete window[callbackName];
+        document.head.removeChild(script);
+        resolve(d);
+      };
+      const script = document.createElement('script');
+      script.src = url;
+      script.onerror = () => reject(new Error('load failed'));
+      document.head.appendChild(script);
+      setTimeout(() => reject(new Error('timeout')), 10000);
+    });
+    if (data && data.tasks && data.tasks.length > 0) {
       tasks = data.tasks;
-      nextId = Math.max(...tasks.map(t=>t.id)) + 1;
+      nextId = Math.max(...tasks.map(t => t.id)) + 1;
     }
-  } catch(e) { console.log('load error',e); }
+  } catch(e) {
+    console.log('load error', e);
+    // フォールバック：通常fetchを試みる
+    try {
+      const res = await fetch(GAS_URL + '?action=load');
+      const data = await res.json();
+      if (data.tasks && data.tasks.length > 0) {
+        tasks = data.tasks;
+        nextId = Math.max(...tasks.map(t => t.id)) + 1;
+      }
+    } catch(e2) { console.log('fallback load error', e2); }
+  }
   renderChildView();
 }
 </script>
