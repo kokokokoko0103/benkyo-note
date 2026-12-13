@@ -39,6 +39,18 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 .field label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; letter-spacing: 0.05em; }
 .field input, .field select { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px; font-size: 14px; font-family: inherit; background: var(--bg); color: var(--text); outline: none; transition: border-color 0.2s; appearance: none; }
 .field input:focus, .field select:focus { border-color: var(--primary); }
+.field textarea { width:100%; padding:10px 12px; border:2px solid var(--border); border-radius:12px; font-size:14px; font-family:inherit; background:var(--bg); color:var(--text); outline:none; resize:vertical; min-height:72px; }
+.field textarea:focus { border-color:var(--primary); }
+.home-intro { background:linear-gradient(135deg,var(--primary-light),#fff); border:2px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:16px; }
+.home-intro h2 { font-size:18px; margin-bottom:4px; }
+.home-intro p { font-size:12px; color:var(--text-muted); }
+.log-card { background:var(--card); border:2px solid var(--border); border-radius:var(--radius); padding:16px; margin:18px 0; box-shadow:var(--shadow); }
+.log-card h3 { font-size:15px; margin-bottom:12px; }
+.log-item { background:var(--bg); border-radius:12px; padding:11px 12px; margin-bottom:8px; font-size:12px; }
+.log-item strong { display:block; font-size:13px; margin-bottom:4px; }
+.log-meta { color:var(--text-muted); font-size:11px; margin-bottom:5px; }
+.log-reflection { white-space:pre-wrap; line-height:1.6; }
+
 .field-row { display: flex; gap: 8px; }
 .field-row .field { flex: 1; }
 .period-wrap { display: none; }
@@ -129,6 +141,10 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
 <div class="scroll-area">
   <div class="view active" id="view-child">
     <div class="child-tabs" id="childTabs"></div>
+    <div class="home-intro">
+      <h2 id="welcomeTitle">今日も、自分のペースで。</h2>
+      <p>やることを自分で決めて、やってみて、振り返ろう。</p>
+    </div>
     <div class="add-card">
       <div class="add-card-title">＋ タスクをついかする</div>
       <div class="field">
@@ -206,6 +222,51 @@ body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--bg); colo
     </div>
     <div class="section-head" id="childSectionHead"></div>
     <div class="task-list" id="taskList"></div>
+
+    <div class="log-card">
+      <h3>✍️ 学習を記録・振り返る</h3>
+      <div class="field">
+        <label>今日取り組んだこと</label>
+        <input type="text" id="logTitle" placeholder="例：数学の比例、英単語20個" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>教科</label>
+          <select id="logSubject">
+            <option>🔢 数学</option><option>🌐 英語</option><option>📖 国語</option>
+            <option>🌍 社会</option><option>🔬 理科</option><option>📝 その他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>学習時間（分）</label>
+          <input type="number" id="logMinutes" min="1" max="600" placeholder="30" />
+        </div>
+      </div>
+      <div class="field">
+        <label>今日の理解度</label>
+        <select id="logUnderstanding">
+          <option value="よく理解できた">よく理解できた</option>
+          <option value="だいたい理解できた">だいたい理解できた</option>
+          <option value="もう少し練習したい">もう少し練習したい</option>
+          <option value="まだ難しかった">まだ難しかった</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>分かったこと・気づいたこと</label>
+        <textarea id="logGood" placeholder="今日できるようになったことは？"></textarea>
+      </div>
+      <div class="field">
+        <label>難しかったこと・困ったこと</label>
+        <textarea id="logChallenge" placeholder="まだよく分からないところは？"></textarea>
+      </div>
+      <div class="field">
+        <label>次にやること</label>
+        <textarea id="logNext" placeholder="次は何に取り組む？"></textarea>
+      </div>
+      <button class="btn-add" onclick="saveLearningLog()">振り返りを保存する</button>
+    </div>
+    <div class="section-head">🗂️ 最近の学習記録</div>
+    <div id="learningLogList"></div>
   </div>
 
   <div class="view" id="view-parent">
@@ -242,6 +303,7 @@ const CHILDREN = [
 ];
 
 let tasks = [];
+let learningLogs = [];
 let nextId = 1;
 let currentChild = 0;
 let calYear, calMonth;
@@ -301,6 +363,7 @@ window.onload = () => {
   for (let i=1; i<=31; i++) { const o = document.createElement('option'); o.value=i; o.textContent=`${i}日`; sel.appendChild(o); }
   const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth();
   buildChildTabs();
+  try { learningLogs = JSON.parse(localStorage.getItem('learningLogs') || '[]'); } catch(e) { learningLogs = []; }
   loadFromGAS();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 };
@@ -428,7 +491,8 @@ function renderChildView() {
   if (periodTasks.length>0)  html += '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin:12px 0 6px;">📁 期間タスク</div>' + periodTasks.map(t=>taskHTML(t,null)).join('');
   if (repeatOnly.length>0)   html += '<div style="font-size:11px;font-weight:800;color:var(--text-muted);margin:12px 0 6px;">🔁 繰り返し設定</div>' + repeatOnly.map(t=>taskHTML(t,null)).join('');
 
-  document.getElementById('taskList').innerHTML = html || `<div class="empty-state"><div class="em">🎉</div><p>タスクなし！すごい！</p></div>`;
+  document.getElementById('taskList').innerHTML = html || `<div class="empty-state"><div class="em">🎉</div><p>タスクなし！まずは今日やることを決めてみよう。</p></div>`;
+  renderLearningLogs();
 }
 
 function taskHTML(t, dateCtx) {
@@ -451,6 +515,40 @@ function taskHTML(t, dateCtx) {
     </div>
     <button class="task-del" onclick="delTask(event,${t.id})">✕</button>
   </div>`;
+}
+
+// ===== LEARNING LOG =====
+function saveLearningLog() {
+  const title = document.getElementById('logTitle').value.trim();
+  if (!title) { alert('取り組んだことを入力してね！'); return; }
+  const minutes = Number(document.getElementById('logMinutes').value || 0);
+  const log = {
+    id: Date.now(), childId: currentChild, date: today(), title,
+    subject: document.getElementById('logSubject').value,
+    minutes, understanding: document.getElementById('logUnderstanding').value,
+    good: document.getElementById('logGood').value.trim(),
+    challenge: document.getElementById('logChallenge').value.trim(),
+    next: document.getElementById('logNext').value.trim()
+  };
+  learningLogs.unshift(log);
+  try { localStorage.setItem('learningLogs', JSON.stringify(learningLogs)); }
+  catch(e) { alert('記録を保存できませんでした。端末の保存容量を確認してください。'); return; }
+  ['logTitle','logMinutes','logGood','logChallenge','logNext'].forEach(id => document.getElementById(id).value = '');
+  renderLearningLogs();
+  alert('振り返りを保存したよ！');
+}
+function renderLearningLogs() {
+  const list = document.getElementById('learningLogList');
+  if (!list) return;
+  const mine = learningLogs.filter(x => x.childId === currentChild).slice(0,8);
+  list.innerHTML = mine.length ? mine.map(x => `
+    <div class="log-item">
+      <strong>${x.title}</strong>
+      <div class="log-meta">${x.date}　${x.subject}　${x.minutes ? x.minutes+'分' : '時間未入力'}　${x.understanding}</div>
+      ${x.good ? '<div class="log-reflection">💡 '+x.good+'</div>' : ''}
+      ${x.challenge ? '<div class="log-reflection">🔎 '+x.challenge+'</div>' : ''}
+      ${x.next ? '<div class="log-reflection">➡️ 次：'+x.next+'</div>' : ''}
+    </div>`).join('') : '<div class="empty-state"><div class="em">🌱</div><p>学習記録はまだないよ。取り組んだら振り返ってみよう。</p></div>';
 }
 
 // ===== PARENT VIEW =====
