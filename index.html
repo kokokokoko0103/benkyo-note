@@ -15,7 +15,7 @@
 </main><nav class="nav" id="nav"><button class="active" data-v="home" onclick="show('home')"><span>◎</span>ホーム</button><button data-v="goals" onclick="show('goals')"><span>✳</span>目標</button><button data-v="plan" onclick="show('plan')"><span>▦</span>予定</button><button data-v="record" onclick="show('record')"><span>↗</span>振り返り</button></nav>
 <script>
 const GAS_URL='https://script.google.com/macros/s/AKfycbyELIuDkCUsHtq9OO3MwYJd8pd_KSL23jhhZE_XIZH2X-KGgXN0FTWeRPjAhHpHWeY4/exec';
-const CHILDREN=[{id:0,name:'りん',emoji:'🌸'},{id:1,name:'きいち',emoji:'⚡'},{id:2,name:'たかふみ',emoji:'🌈'}];let current=0,tasks=[],goals=[],records=[],notes=[],dailyReflections=[],nextId=1;
+const CHILDREN=[{id:0,name:'りん',emoji:'🌸'},{id:1,name:'きいち',emoji:'⚡'},{id:2,name:'たかふみ',emoji:'🌈'}];let current=0,tasks=[],goals=[],records=[],notes=[],dailyReflections=[],nextId=1,reflectionEditorDate='';
 const $=id=>document.getElementById(id),key=n=>n+'_'+current;
 function date(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}function today(){return date(new Date())}function day(s){return s?new Date(s+'T12:00:00'):new Date()}function fmt(s){let d=day(s);return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'}function remain(s){return Math.round((day(s)-day(today()))/86400000)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function loadLocal(){try{goals=JSON.parse(localStorage.getItem(key('goals'))||'[]')}catch(e){goals=[]}try{records=JSON.parse(localStorage.getItem(key('records'))||'[]')}catch(e){records=[]}if(!records.length){try{let legacy=JSON.parse(localStorage.getItem('learningLogs')||'[]');records=legacy.filter(x=>Number(x.childId)===current).map(x=>({id:'legacy-'+x.id,date:x.date,title:x.title,category:x.subject||'学習',minutes:x.minutes||0,good:x.good||'',hard:x.challenge||'',next:x.next||''}));if(records.length)localStorage.setItem(key('records'),JSON.stringify(records))}catch(e){}}try{notes=JSON.parse(localStorage.getItem(key('notes'))||'[]')}catch(e){notes=[]}}
@@ -50,7 +50,7 @@ function loadGAS(){if(!GAS_URL){render();return}let cb='gas_'+Date.now(),s=docum
 
 const originalLoadLocal=loadLocal;
 function loadLocal(){originalLoadLocal();try{dailyReflections=JSON.parse(localStorage.getItem(key('dailyReflections'))||'[]')}catch(e){dailyReflections=[]}}
-function loadReflectionEditor(){let d=$('reflectionDate').value||today(),r=dailyReflections.find(x=>x.date===d);$('reflectionText').value=r?.text||'';$('reflectionSavedHint').textContent=r?'この日の振り返りは保存済みです。':'まだ記録はありません。'}
+function loadReflectionEditor(){let d=$('reflectionDate').value||today(),r=dailyReflections.find(x=>x.date===d);reflectionEditorDate=d;$('reflectionText').value=r?.text||'';$('reflectionSavedHint').textContent=r?'この日の振り返りは保存済みです。':'まだ記録はありません。'}
 function saveDailyReflection(){let d=$('reflectionDate').value||today(),text=$('reflectionText').value.trim(),r=dailyReflections.find(x=>x.date===d);if(r){r.text=text;r.updatedAt=new Date().toISOString()}else dailyReflections.push({date:d,text,updatedAt:new Date().toISOString()});if(!saveLocal('dailyReflections',dailyReflections))return;$('reflectionSavedHint').textContent='保存しました。';renderRecords();renderCalendar()}
 function openReflection(d){show('home');$('reflectionDate').value=d;loadReflectionEditor();$('dailyReflectionForm').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderRecords(){let start=new Date();start.setDate(start.getDate()-6);let from=date(start),to=today(),list=dailyReflections.filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.date.localeCompare(a.date));$('records').innerHTML=list.map(r=>'<article class="log"><small>'+fmt(r.date)+'</small><p style="margin:0;white-space:pre-wrap">'+(r.text?esc(r.text):'振り返りを記録しました。文章の記録はありません。')+'</p><button class="link" onclick="openReflection(\''+r.date+'\')">編集する</button></article>').join('')||'<div class="empty">この一週間の振り返りは、まだありません。</div>'}
@@ -59,7 +59,7 @@ function renderSelectedDay(){originalRenderSelectedDay();let r=dailyReflections.
 const originalRenderCalendar=renderCalendar;
 function renderCalendar(){originalRenderCalendar();document.querySelectorAll('.calday').forEach(b=>{let d=b.getAttribute('onclick')?.match(/(\d{4}-\d{2}-\d{2})/)?.[1];if(d&&dailyReflections.some(r=>r.date===d)){let dots=b.querySelector('.dots');if(dots&&!dots.querySelector('.reflection-dot')){let i=document.createElement('i');i.className='reflection-dot';i.style.background='#547c9a';dots.appendChild(i)}}})}
 const originalRenderHome=renderHome;
-function renderHome(){originalRenderHome();if(!$('reflectionDate').value)$('reflectionDate').value=today();loadReflectionEditor()}
+function renderHome(){originalRenderHome();if(!$('reflectionDate').value)$('reflectionDate').value=today();if($('reflectionDate').value!==reflectionEditorDate)loadReflectionEditor()}
 
 function init(){buildChildren();loadLocal();$('gDate').value=today();$('tDate').value=today();$('tEndDate').value=today();$('reflectionDate').value=today();updateRepeatFields();loadGAS()}init();
 </script></body></html>
